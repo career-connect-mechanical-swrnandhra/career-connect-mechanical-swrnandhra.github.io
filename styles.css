@@ -28,3 +28,7 @@
 @media(max-width:800px){.hero{min-height:initial;}.hero-carousel{grid-template-rows:auto auto;}.hero-media{aspect-ratio:5/4;min-height:0;}.hero-caption{min-height:118px;}}
 @media(max-width:480px){.hero-caption{padding:14px 15px;min-height:135px;}.hero-toolbar{inset:9px 9px auto;}.hero-controls button{min-width:38px;height:38px;}}
 
+
+/* Opening title artwork contains text: keep its complete composition visible. */
+.hero-photo.hero-intro{object-fit:contain;background:#f8fafc;}
+.hero-domain-link #heroLinkText{margin-left:0;}

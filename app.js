@@ -99,26 +99,26 @@ const heroVisuals={
     "alt": "Advanced mechanical engineering research laboratory and experimental apparatus"
   }
 };
-const heroSlides=domains.map(d=>({id:d.id,title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp"}));
+const heroSlides=[{id:"intro",title:"Career Connect 2027",caption:"An alumni-led career guidance and roadmap initiative for Mechanical Engineering students.",alt:"Career Connect 2027 — Mechanical Engineering, 2007–11 Batch Initiative",src:"assets/career-connect-intro.webp",href:"#about",linkLabel:"About this initiative"},...domains.map(d=>({id:d.id,title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp",href:"#path/"+d.id,linkLabel:"Explore this pathway"}))];
 let cleanupHero=()=>{};
 function heroCarouselHTML(){
  const s=heroSlides[0];
- return `<div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Mechanical engineering career domains">
-   <div class="hero-media"><img class="hero-photo" id="heroPhoto" src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" decoding="async">
+ return `<div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Career Connect introduction and mechanical engineering career domains">
+   <div class="hero-media"><img class="hero-photo hero-intro" id="heroPhoto" src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" decoding="async">
      <div class="hero-toolbar"><span id="heroCount" class="hero-count">1 / ${heroSlides.length}</span><div class="hero-controls">
-       <button type="button" id="heroPrev" aria-label="Previous career domain" title="Previous domain">‹</button>
+       <button type="button" id="heroPrev" aria-label="Previous slide" title="Previous slide">‹</button>
        <button type="button" id="heroPlay" aria-label="Pause slideshow" title="Pause slideshow">Pause</button>
-       <button type="button" id="heroNext" aria-label="Next career domain" title="Next domain">›</button>
+       <button type="button" id="heroNext" aria-label="Next slide" title="Next slide">›</button>
      </div></div>
    </div>
-   <div class="hero-caption" id="heroCaption" aria-live="off"><h2 id="heroDomain">${esc(s.title)}</h2><span id="heroDescription">${esc(s.caption)}</span><a class="hero-domain-link" id="heroDomainLink" href="#path/${esc(s.id)}">Explore this pathway <span aria-hidden="true">→</span></a></div>
+   <div class="hero-caption" id="heroCaption" aria-live="off"><h2 id="heroDomain">${esc(s.title)}</h2><span id="heroDescription">${esc(s.caption)}</span><a class="hero-domain-link" id="heroDomainLink" href="${esc(s.href)}"><span id="heroLinkText">${esc(s.linkLabel)}</span> <span aria-hidden="true">→</span></a></div>
  </div>`;
 }
 function setupHeroCarousel(){
  cleanupHero();
  const root=document.querySelector(".hero-carousel");
  if(!root||heroSlides.length<2)return;
- const image=root.querySelector("#heroPhoto"), title=root.querySelector("#heroDomain"), description=root.querySelector("#heroDescription"), link=root.querySelector("#heroDomainLink"), count=root.querySelector("#heroCount"), play=root.querySelector("#heroPlay"), caption=root.querySelector("#heroCaption");
+ const image=root.querySelector("#heroPhoto"), title=root.querySelector("#heroDomain"), description=root.querySelector("#heroDescription"), link=root.querySelector("#heroDomainLink"), linkText=root.querySelector("#heroLinkText"), count=root.querySelector("#heroCount"), play=root.querySelector("#heroPlay"), caption=root.querySelector("#heroCaption");
  const prev=root.querySelector("#heroPrev"), next=root.querySelector("#heroNext");
  let index=0, requested=0, playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches, hovered=false, focused=false, alive=true, timer=null, version=0;
  const images=new Map();
@@ -148,9 +148,11 @@ function setupHeroCarousel(){
      index=destination;
      image.src=slide.src;
      image.alt=slide.alt;
+     image.classList.toggle("hero-intro",slide.id==="intro");
      title.textContent=slide.title;
      description.textContent=slide.caption;
-     link.href="#path/"+slide.id;
+     link.href=slide.href;
+     linkText.textContent=slide.linkLabel;
      count.textContent=(index+1)+" / "+heroSlides.length;
      preload(index+1);
    }
