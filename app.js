@@ -99,26 +99,35 @@ const heroVisuals={
     "alt": "Advanced mechanical engineering research laboratory and experimental apparatus"
   }
 };
-const heroSlides=[{id:"intro",title:"Career Connect 2027",caption:"An alumni-led career guidance and roadmap initiative for Mechanical Engineering students.",alt:"Career Connect 2027 — Mechanical Engineering, 2007–11 Batch Initiative",src:"assets/career-connect-intro.webp",href:"#about",linkLabel:"About this initiative"},...domains.map(d=>({id:d.id,title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp",href:"#path/"+d.id,linkLabel:"Explore this pathway"}))];
+const heroSlides=[
+ {id:"intro",mode:"intro",title:"Career Connect 2027",caption:"",alt:"Career Connect 2027 — Mechanical Engineering, 2007–11 Batch Initiative",src:"assets/career-connect-intro.webp",href:"#about",linkLabel:"About this initiative"},
+ {id:"welcome",mode:"message",title:"Engineer your future.",caption:"Explore 15 Mechanical Engineering career pathways, build industry-relevant skills, and take the next step from classroom to career with confidence.",alt:"",src:null,href:"#paths",linkLabel:"Explore career paths"},
+ ...domains.map(d=>({id:d.id,mode:"domain",title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp",href:"#path/"+d.id,linkLabel:"Explore this pathway"}))
+];
 let cleanupHero=()=>{};
 function heroCarouselHTML(){
  const s=heroSlides[0];
- return `<div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Career Connect introduction and mechanical engineering career domains">
-   <div class="hero-media"><img class="hero-photo hero-intro" id="heroPhoto" src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" decoding="async">
-     <div class="hero-toolbar"><span id="heroCount" class="hero-count">1 / ${heroSlides.length}</span><div class="hero-controls">
-       <button type="button" id="heroPrev" aria-label="Previous slide" title="Previous slide">‹</button>
-       <button type="button" id="heroPlay" aria-label="Pause slideshow" title="Pause slideshow">Pause</button>
-       <button type="button" id="heroNext" aria-label="Next slide" title="Next slide">›</button>
-     </div></div>
-   </div>
-   <div class="hero-caption" id="heroCaption" aria-live="off"><h2 id="heroDomain">${esc(s.title)}</h2><span id="heroDescription">${esc(s.caption)}</span><a class="hero-domain-link" id="heroDomainLink" href="${esc(s.href)}"><span id="heroLinkText">${esc(s.linkLabel)}</span> <span aria-hidden="true">→</span></a></div>
+ return `<div class="hero-carousel" data-slide-mode="intro" role="region" aria-roledescription="carousel" aria-label="Career Connect presentation and mechanical engineering career domains">
+   <div class="hero-toolbar"><span id="heroCount" class="hero-count">1 / ${heroSlides.length}</span><div class="hero-controls">
+     <button type="button" id="heroPrev" aria-label="Previous slide" title="Previous slide">‹</button>
+     <button type="button" id="heroPlay" aria-label="Pause slideshow" title="Pause slideshow">Pause</button>
+     <button type="button" id="heroNext" aria-label="Next slide" title="Next slide">›</button>
+   </div></div>
+   <div class="hero-media" id="heroMedia"><img class="hero-photo hero-intro" id="heroPhoto" src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" decoding="async"></div>
+   <div class="hero-message" id="heroMessage"><div class="hero-welcome-content">
+     <span class="eyebrow">A 2007–11 batch initiative</span>
+     <h2>Engineer your future.</h2>
+     <p>Explore 15 Mechanical Engineering career pathways, build industry-relevant skills, and take the next step from classroom to career with confidence.</p>
+     <div class="hero-actions"><a href="#paths" class="btn btn-amber">Explore career paths</a><a href="#journey" class="btn btn-outline">Find your student roadmap</a></div>
+   </div></div>
+   <div class="hero-caption" id="heroCaption" aria-live="off"><h2 id="heroDomain"></h2><span id="heroDescription"></span><a class="hero-domain-link" id="heroDomainLink" href="#paths"><span id="heroLinkText">Explore this pathway</span> <span aria-hidden="true">→</span></a></div>
  </div>`;
 }
 function setupHeroCarousel(){
  cleanupHero();
  const root=document.querySelector(".hero-carousel");
  if(!root||heroSlides.length<2)return;
- const image=root.querySelector("#heroPhoto"), title=root.querySelector("#heroDomain"), description=root.querySelector("#heroDescription"), link=root.querySelector("#heroDomainLink"), linkText=root.querySelector("#heroLinkText"), count=root.querySelector("#heroCount"), play=root.querySelector("#heroPlay"), caption=root.querySelector("#heroCaption");
+ const image=root.querySelector("#heroPhoto"), media=root.querySelector("#heroMedia"), title=root.querySelector("#heroDomain"), description=root.querySelector("#heroDescription"), link=root.querySelector("#heroDomainLink"), linkText=root.querySelector("#heroLinkText"), count=root.querySelector("#heroCount"), play=root.querySelector("#heroPlay"), caption=root.querySelector("#heroCaption");
  const prev=root.querySelector("#heroPrev"), next=root.querySelector("#heroNext");
  let index=0, requested=0, playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches, hovered=false, focused=false, alive=true, timer=null, version=0;
  const images=new Map();
@@ -128,6 +137,7 @@ function setupHeroCarousel(){
  const schedule=()=>{stopTimer();if(alive&&playing&&!hovered&&!focused&&!document.hidden)timer=setTimeout(()=>show(requested+1),4000);};
  function preload(n){
    const slide=heroSlides[modulo(n)];
+   if(!slide.src)return Promise.resolve(true);
    if(!images.has(slide.src)){
      images.set(slide.src,new Promise(resolve=>{
        const img=new Image();
@@ -146,15 +156,16 @@ function setupHeroCarousel(){
    if(!alive||version!==expected)return;
    if(loaded){
      index=destination;
-     image.src=slide.src;
-     image.alt=slide.alt;
-     image.classList.toggle("hero-intro",slide.id==="intro");
+     root.dataset.slideMode=slide.mode;
+     if(slide.src){image.src=slide.src;image.alt=slide.alt;media.style.setProperty("--hero-backdrop",`url("${slide.src}")`);}
+     image.classList.toggle("hero-intro",slide.mode==="intro");
      title.textContent=slide.title;
      description.textContent=slide.caption;
      link.href=slide.href;
      linkText.textContent=slide.linkLabel;
      count.textContent=(index+1)+" / "+heroSlides.length;
      preload(index+1);
+     if(!heroSlides[modulo(index+1)].src)preload(index+2);
    }
    schedule();
  }
@@ -174,7 +185,7 @@ function setupHeroCarousel(){
  show(0);
 }
 function renderHome(){
- view.innerHTML=`<section class="hero"><div class="hero-copy"><span class="eyebrow">A 2007–11 batch initiative</span><h1>Engineer your future.</h1><p>Discover career pathways, master industry-relevant skills and find opportunities across Mechanical Engineering.</p><div class="hero-actions"><a href="#paths" class="btn btn-amber">Explore career paths</a><a href="#journey" class="btn btn-outline">Find your student roadmap</a></div></div>${heroCarouselHTML()}</section>
+ view.innerHTML=`<section class="hero hero-story"><h1 class="sr-only">Career Connect 2027</h1>${heroCarouselHTML()}</section>
  <section class="section"><div class="section-header"><div><h2>Find your engineering domain</h2><p>Explore career options and learn what it takes to become industry-ready.</p></div><a href="#paths">View all ${domains.length} pathways</a></div>${searchHTML("homeSearch","Search careers, skills or topics…")}<div id="homeFilter">${filterHTML(groups,"All domains","domainFilters")}</div><div id="homeCards"></div></section>
  <section class="section"><div class="section-header"><div><h2>Take the next step</h2><p>Everything you need for learning, practice and career preparation.</p></div></div><div class="quick-grid"><div class="quick"><h3>Learning resources</h3><p>Courses, engineering software and professional references.</p><a href="#library">Browse resources</a></div><div class="quick"><h3>Jobs</h3><p>Search role-specific openings and professional networks.</p><a href="#jobs">Explore opportunities</a></div><div class="quick"><h3>Year-by-year journey</h3><p>From first-year exploration to placement readiness.</p><a href="#journey">Plan your journey</a></div></div></section><section class="section"><div class="section-header"><div><h2>Put your learning into practice</h2><p>Gain practical experience or develop your own engineering innovation.</p></div></div><div class="feature-grid"><a class="feature-tile" href="#internships"><span class="hub-kicker">INDUSTRY EXPERIENCE</span><h3>Internships & apprenticeships</h3><p>Explore official programmes, research internships and domain-specific searches.</p><strong>Explore internships</strong></a><a class="feature-tile funding-tile" href="#funding"><span class="hub-kicker">INNOVATE & BUILD</span><h3>Innovation & project funding</h3><p>Explore grants, student design schemes, incubators and funding preparation.</p><strong>Explore funding routes</strong></a></div></section>`;
  let filter="All domains", input=document.querySelector("#homeSearch");

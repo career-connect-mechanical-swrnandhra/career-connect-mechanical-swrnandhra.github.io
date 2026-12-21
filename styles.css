@@ -32,3 +32,48 @@
 /* Opening title artwork contains text: keep its complete composition visible. */
 .hero-photo.hero-intro{object-fit:contain;background:#f8fafc;}
 .hero-domain-link #heroLinkText{margin-left:0;}
+
+/* Presentation-style homepage: opening artwork, welcome, then domain visuals. */
+.hero.hero-story{display:block;min-height:0;padding:0;}
+.hero-story .hero-carousel{position:relative;display:grid;grid-template-areas:"media" "caption";grid-template-rows:minmax(0,1fr) auto;height:540px;min-width:0;overflow:hidden;background:var(--navy);}
+.hero-story .hero-carousel[data-slide-mode="intro"]{grid-template-areas:"media";grid-template-rows:minmax(0,1fr);background:#f8fafc;}
+.hero-story .hero-carousel[data-slide-mode="message"]{grid-template-areas:"message";grid-template-rows:minmax(0,1fr);background:var(--navy);}
+.hero-story .hero-toolbar{position:absolute;inset:14px 14px auto;z-index:3;}
+.hero-story .hero-media{grid-area:media;min-height:0;aspect-ratio:auto;background:#173149;position:relative;}
+.hero-story .hero-media::before{content:"";position:absolute;inset:-18px;background-image:var(--hero-backdrop);background-size:cover;background-position:center;filter:blur(16px);opacity:.27;transform:scale(1.08);}
+.hero-story .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:transparent;}
+.hero-story [data-slide-mode="intro"] .hero-media{background:#f8fafc;}
+.hero-story [data-slide-mode="intro"] .hero-media::before{display:none;}
+.hero-story .hero-photo.hero-intro{object-fit:contain;background:#f8fafc;}
+.hero-story .hero-caption{grid-area:caption;min-height:114px;gap:6px;padding:16px clamp(22px,4vw,48px);justify-content:center;}
+.hero-story .hero-caption #heroDomain{font-size:clamp(19px,2vw,24px);line-height:1.24;}
+.hero-story .hero-caption #heroDescription{font-size:14px;line-height:1.45;}
+.hero-story .hero-domain-link{font-size:14px;}
+.hero-story .hero-message{grid-area:message;display:none;min-width:0;justify-content:center;align-items:center;padding:65px clamp(24px,7vw,85px) 38px;background:radial-gradient(ellipse at 82% 25%,#164459 0%,transparent 52%),var(--navy);text-align:center;}
+.hero-story [data-slide-mode="intro"] .hero-caption,.hero-story [data-slide-mode="message"] .hero-caption,.hero-story [data-slide-mode="message"] .hero-media{display:none;}
+.hero-story [data-slide-mode="message"] .hero-message{display:flex;}
+.hero-welcome-content{width:min(100%,740px);display:flex;flex-direction:column;align-items:center;gap:19px;}
+.hero-welcome-content .eyebrow{margin:0;font-size:13px;}
+.hero-welcome-content h2{font-size:clamp(38px,6vw,74px);font-weight:760;letter-spacing:-.052em;line-height:1.04;margin:0;color:white;}
+.hero-welcome-content p{font-size:clamp(16px,2.2vw,21px);line-height:1.55;max-width:620px;margin:0;color:#d3e1ed;}
+.hero-welcome-content .hero-actions{justify-content:center;margin-top:7px;width:auto;}
+.hero-welcome-content .hero-actions .btn{min-height:46px;padding:12px 20px;}
+@media(max-width:800px){
+ .hero-story .hero-carousel{height:clamp(420px,calc(74vw + 140px),560px);grid-template-areas:"toolbar" "media" "caption";grid-template-rows:auto minmax(0,1fr) auto;}
+ .hero-story .hero-carousel[data-slide-mode="intro"]{grid-template-areas:"toolbar" "media";grid-template-rows:auto minmax(0,1fr);}
+ .hero-story .hero-carousel[data-slide-mode="message"]{grid-template-areas:"toolbar" "message";grid-template-rows:auto minmax(0,1fr);}
+ .hero-story .hero-toolbar{grid-area:toolbar;position:relative;inset:auto;align-items:center;padding:8px 12px;background:var(--navy);}
+ .hero-story .hero-media{aspect-ratio:auto;min-height:0;}
+ .hero-story .hero-caption{min-height:126px;padding:14px 18px;}
+ .hero-story .hero-caption #heroDomain{font-size:18px;}
+ .hero-story .hero-caption #heroDescription,.hero-story .hero-domain-link{font-size:13px;}
+ .hero-story .hero-message{padding:24px 24px 35px;}
+ .hero-welcome-content{gap:15px;}
+ .hero-welcome-content .hero-actions{gap:8px;}
+}
+@media(max-width:480px){
+ .hero-story .hero-carousel{height:clamp(420px,calc(80vw + 132px),515px);}
+ .hero-welcome-content h2{font-size:40px;}
+ .hero-welcome-content .hero-actions{width:100%;flex-direction:column;}
+ .hero-welcome-content .hero-actions .btn{flex:initial;min-width:0;}
+}
