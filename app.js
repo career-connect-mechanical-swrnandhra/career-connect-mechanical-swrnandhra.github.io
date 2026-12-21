@@ -101,7 +101,7 @@ const heroVisuals={
 };
 const heroSlides=[
  {id:"intro",mode:"intro",title:"Career Connect 2027",caption:"",alt:"Career Connect 2027 — Mechanical Engineering, 2007–11 Batch Initiative",src:"assets/career-connect-intro.webp",href:"#about",linkLabel:"About this initiative"},
- {id:"welcome",mode:"message",title:"Engineer your future.",caption:"Explore 15 Mechanical Engineering career pathways, build industry-relevant skills, and take the next step from classroom to career with confidence.",alt:"",src:null,href:"#paths",linkLabel:"Explore career paths"},
+ {id:"welcome",mode:"message",title:"Engineer your future.",caption:"Explore various Mechanical Engineering career paths, build industry-relevant skills, and turn classroom learning into a rewarding career with confidence.",alt:"",src:null,href:"#paths",linkLabel:"Explore career paths"},
  ...domains.map(d=>({id:d.id,mode:"domain",title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp",href:"#path/"+d.id,linkLabel:"Explore this pathway"}))
 ];
 let cleanupHero=()=>{};
@@ -115,9 +115,8 @@ function heroCarouselHTML(){
    </div></div>
    <div class="hero-media" id="heroMedia"><img class="hero-photo hero-intro" id="heroPhoto" src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" decoding="async"></div>
    <div class="hero-message" id="heroMessage"><div class="hero-welcome-content">
-     <span class="eyebrow">A 2007–11 batch initiative</span>
-     <h2>Engineer your future.</h2>
-     <p>Explore 15 Mechanical Engineering career pathways, build industry-relevant skills, and take the next step from classroom to career with confidence.</p>
+     <h2>Engineer your <span class="hero-future">future.</span></h2>
+     <p><strong class="hero-highlight">Explore</strong> various Mechanical Engineering <strong>career paths</strong>, build industry-relevant <strong>skills</strong>, and turn classroom learning into a rewarding <strong>career</strong> with <strong class="hero-highlight">confidence</strong>.</p>
      <div class="hero-actions"><a href="#paths" class="btn btn-amber">Explore career paths</a><a href="#journey" class="btn btn-outline">Find your student roadmap</a></div>
    </div></div>
    <div class="hero-caption" id="heroCaption" aria-live="off"><h2 id="heroDomain"></h2><span id="heroDescription"></span><a class="hero-domain-link" id="heroDomainLink" href="#paths"><span id="heroLinkText">Explore this pathway</span> <span aria-hidden="true">→</span></a></div>

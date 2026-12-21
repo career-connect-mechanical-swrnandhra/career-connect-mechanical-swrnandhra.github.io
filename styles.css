@@ -77,3 +77,14 @@
  .hero-welcome-content .hero-actions{width:100%;flex-direction:column;}
  .hero-welcome-content .hero-actions .btn{flex:initial;min-width:0;}
 }
+
+/* Student-focused welcome slide typography and color. */
+.hero-story .hero-message{background:radial-gradient(ellipse at 88% 15%,#16717b4d 0%,transparent 54%),radial-gradient(ellipse at 12% 92%,#e5ab5633 0%,transparent 45%),linear-gradient(125deg,#10263c 0%,#153c50 53%,#10263c 100%);}
+.hero-welcome-content{gap:22px;}
+.hero-welcome-content .hero-future{color:#ffd083;}
+.hero-welcome-content p{max-width:680px;font-size:clamp(17px,2.2vw,22px);line-height:1.6;}
+.hero-welcome-content p strong{color:#f8fcff;font-weight:780;}
+.hero-welcome-content p strong.hero-highlight{color:#ffd083;}
+.hero-welcome-content .btn-amber{background:#ffc26e;color:#10263c;box-shadow:0 5px 20px #f3b35e26;}
+.hero-welcome-content .btn-outline{border-color:#abcbd5a0;}
+@media(max-width:800px){.hero-welcome-content{gap:16px;}.hero-welcome-content p{font-size:17px;line-height:1.5;}}
