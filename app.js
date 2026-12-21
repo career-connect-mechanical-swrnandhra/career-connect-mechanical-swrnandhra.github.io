@@ -36,13 +36,148 @@ function filterHTML(values,current,id){
  return `<div class="filter" id="${id}" aria-label="Filter by category">${values.map(x=>`<button type="button" data-choice="${esc(x)}" aria-pressed="${x===current}" class="${x===current?"selected":""}">${esc(x)}</button>`).join("")}</div>`;
 }
 function empty(msg){return `<div class="empty"><h3>No matching results</h3><p>${esc(msg||"Try a different keyword or select another category.")}</p></div>`;}
+// Domain imagery follows the same canonical pathway order as the rest of the site.
+const heroVisuals={
+  "cad": {
+    "caption": "Design and simulate a product before building its first prototype.",
+    "alt": "Precision mechanical prototype, technical drawings and CAD/CAE simulation"
+  },
+  "manufacturing": {
+    "caption": "Turn engineering designs into products using machining, fixtures and production planning.",
+    "alt": "CNC machining cell, precision tooling and finished metal components"
+  },
+  "quality": {
+    "caption": "Measure dimensions, verify tolerances and validate product performance.",
+    "alt": "Coordinate measuring machine inspecting a precision-machined component"
+  },
+  "materials": {
+    "caption": "Choose, join and inspect materials for safe, durable mechanical products.",
+    "alt": "Metal samples, welding and materials inspection equipment"
+  },
+  "oilgas": {
+    "caption": "Design and deliver the mechanical systems that transport and process energy.",
+    "alt": "Industrial process plant, pipelines, vessels and valves"
+  },
+  "rotating": {
+    "caption": "Design and maintain pumps, compressors, turbines and their rotating components.",
+    "alt": "Industrial turbine and compressor rotor in a service facility"
+  },
+  "thermal": {
+    "caption": "Manage heat transfer through HVAC, boilers, heat exchangers and pressure systems.",
+    "alt": "Industrial heat exchangers, pressure equipment and insulated pipework"
+  },
+  "maintenance": {
+    "caption": "Monitor machine health, diagnose faults and improve equipment reliability.",
+    "alt": "Industrial machine condition monitoring and vibration diagnostics"
+  },
+  "planning": {
+    "caption": "Coordinate parts, suppliers, manufacturing schedules and project delivery.",
+    "alt": "Industrial logistics, material handling and production planning"
+  },
+  "plm": {
+    "caption": "Connect design, product data, enterprise planning and manufacturing across the lifecycle.",
+    "alt": "Digital engineering workstation showing a product assembly and manufacturing data"
+  },
+  "automation": {
+    "caption": "Integrate robotics, sensors and controls to automate industrial production.",
+    "alt": "Industrial robotic assembly cell with conveyor and sensors"
+  },
+  "marine": {
+    "caption": "Design, build and maintain ships and their mechanical systems.",
+    "alt": "Shipbuilding dry dock, vessel structure and marine engineering equipment"
+  },
+  "ev": {
+    "caption": "Develop vehicle, electric-drive and aerospace systems through multidisciplinary engineering.",
+    "alt": "Advanced electric vehicle prototype and its development equipment"
+  },
+  "standards": {
+    "caption": "Use engineering codes, inspection records and compliance practices to verify requirements.",
+    "alt": "Pressure equipment inspection, calibrated gauges and engineering documentation"
+  },
+  "higher": {
+    "caption": "Explore research, postgraduate study, public-sector exams and other engineering careers.",
+    "alt": "Advanced mechanical engineering research laboratory and experimental apparatus"
+  }
+};
+const heroSlides=domains.map(d=>({id:d.id,title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp"}));
+let cleanupHero=()=>{};
+function heroCarouselHTML(){
+ const s=heroSlides[0];
+ return `<div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Mechanical engineering career domains">
+   <div class="hero-media"><img class="hero-photo" id="heroPhoto" src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" decoding="async">
+     <div class="hero-toolbar"><span id="heroCount" class="hero-count">1 / ${heroSlides.length}</span><div class="hero-controls">
+       <button type="button" id="heroPrev" aria-label="Previous career domain" title="Previous domain">‹</button>
+       <button type="button" id="heroPlay" aria-label="Pause slideshow" title="Pause slideshow">Pause</button>
+       <button type="button" id="heroNext" aria-label="Next career domain" title="Next domain">›</button>
+     </div></div>
+   </div>
+   <div class="hero-caption" id="heroCaption" aria-live="off"><h2 id="heroDomain">${esc(s.title)}</h2><span id="heroDescription">${esc(s.caption)}</span><a class="hero-domain-link" id="heroDomainLink" href="#path/${esc(s.id)}">Explore this pathway <span aria-hidden="true">→</span></a></div>
+ </div>`;
+}
+function setupHeroCarousel(){
+ cleanupHero();
+ const root=document.querySelector(".hero-carousel");
+ if(!root||heroSlides.length<2)return;
+ const image=root.querySelector("#heroPhoto"), title=root.querySelector("#heroDomain"), description=root.querySelector("#heroDescription"), link=root.querySelector("#heroDomainLink"), count=root.querySelector("#heroCount"), play=root.querySelector("#heroPlay"), caption=root.querySelector("#heroCaption");
+ const prev=root.querySelector("#heroPrev"), next=root.querySelector("#heroNext");
+ let index=0, requested=0, playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches, hovered=false, focused=false, alive=true, timer=null, version=0;
+ const images=new Map();
+ const modulo=n=>(n+heroSlides.length)%heroSlides.length;
+ const stopTimer=()=>{if(timer!==null){clearTimeout(timer);timer=null;}};
+ const renderPlay=()=>{play.textContent=playing?"Pause":"Play";play.title=playing?"Pause slideshow":"Play slideshow";play.setAttribute("aria-label",play.title);caption.setAttribute("aria-live",playing?"off":"polite");};
+ const schedule=()=>{stopTimer();if(alive&&playing&&!hovered&&!focused&&!document.hidden)timer=setTimeout(()=>show(requested+1),7000);};
+ function preload(n){
+   const slide=heroSlides[modulo(n)];
+   if(!images.has(slide.src)){
+     images.set(slide.src,new Promise(resolve=>{
+       const img=new Image();
+       img.onload=()=>resolve(true);
+       img.onerror=()=>{images.delete(slide.src);resolve(false);};
+       img.src=slide.src;
+     }));
+   }
+   return images.get(slide.src);
+ }
+ async function show(n){
+   requested=modulo(n);
+   stopTimer();
+   const expected=++version, destination=requested, slide=heroSlides[destination];
+   let loaded=await preload(destination);
+   if(!alive||version!==expected)return;
+   if(loaded){
+     index=destination;
+     image.src=slide.src;
+     image.alt=slide.alt;
+     title.textContent=slide.title;
+     description.textContent=slide.caption;
+     link.href="#path/"+slide.id;
+     count.textContent=(index+1)+" / "+heroSlides.length;
+     preload(index+1);
+   }
+   schedule();
+ }
+ function setPlaying(value){playing=value;renderPlay();schedule();}
+ function manuallyMove(delta){setPlaying(false);show(requested+delta);}
+ prev.addEventListener("click",()=>manuallyMove(-1));
+ next.addEventListener("click",()=>manuallyMove(1));
+ play.addEventListener("click",()=>setPlaying(!playing));
+ root.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovered=true;stopTimer();}});
+ root.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hovered=false;schedule();}});
+ root.addEventListener("focusin",e=>{if(!root.contains(e.relatedTarget)){focused=true;stopTimer();}});
+ root.addEventListener("focusout",e=>{if(!root.contains(e.relatedTarget)){focused=false;schedule();}});
+ const onVisibility=()=>schedule();
+ document.addEventListener("visibilitychange",onVisibility);
+ cleanupHero=()=>{alive=false;version++;stopTimer();document.removeEventListener("visibilitychange",onVisibility);cleanupHero=()=>{};};
+ renderPlay();
+ show(0);
+}
 function renderHome(){
- view.innerHTML=`<section class="hero"><div class="hero-copy"><span class="eyebrow">A 2007–11 batch initiative</span><h1>Engineer your future.</h1><p>Discover career pathways, master industry-relevant skills and find opportunities across Mechanical Engineering.</p><div class="hero-actions"><a href="#paths" class="btn btn-amber">Explore career paths</a><a href="#journey" class="btn btn-outline">Find your student roadmap</a></div></div><div class="hero-image" role="img" aria-label="Engineering students collaborating in a mechanical workshop"></div></section>
+ view.innerHTML=`<section class="hero"><div class="hero-copy"><span class="eyebrow">A 2007–11 batch initiative</span><h1>Engineer your future.</h1><p>Discover career pathways, master industry-relevant skills and find opportunities across Mechanical Engineering.</p><div class="hero-actions"><a href="#paths" class="btn btn-amber">Explore career paths</a><a href="#journey" class="btn btn-outline">Find your student roadmap</a></div></div>${heroCarouselHTML()}</section>
  <section class="section"><div class="section-header"><div><h2>Find your engineering domain</h2><p>Explore career options and learn what it takes to become industry-ready.</p></div><a href="#paths">View all ${domains.length} pathways</a></div>${searchHTML("homeSearch","Search careers, skills or topics…")}<div id="homeFilter">${filterHTML(groups,"All domains","domainFilters")}</div><div id="homeCards"></div></section>
  <section class="section"><div class="section-header"><div><h2>Take the next step</h2><p>Everything you need for learning, practice and career preparation.</p></div></div><div class="quick-grid"><div class="quick"><h3>Learning resources</h3><p>Courses, engineering software and professional references.</p><a href="#library">Browse resources</a></div><div class="quick"><h3>Jobs</h3><p>Search role-specific openings and professional networks.</p><a href="#jobs">Explore opportunities</a></div><div class="quick"><h3>Year-by-year journey</h3><p>From first-year exploration to placement readiness.</p><a href="#journey">Plan your journey</a></div></div></section><section class="section"><div class="section-header"><div><h2>Put your learning into practice</h2><p>Gain practical experience or develop your own engineering innovation.</p></div></div><div class="feature-grid"><a class="feature-tile" href="#internships"><span class="hub-kicker">INDUSTRY EXPERIENCE</span><h3>Internships & apprenticeships</h3><p>Explore official programmes, research internships and domain-specific searches.</p><strong>Explore internships</strong></a><a class="feature-tile funding-tile" href="#funding"><span class="hub-kicker">INNOVATE & BUILD</span><h3>Innovation & project funding</h3><p>Explore grants, student design schemes, incubators and funding preparation.</p><strong>Explore funding routes</strong></a></div></section>`;
  let filter="All domains", input=document.querySelector("#homeSearch");
  function refresh(){const q=input.value.toLowerCase().trim();let matches=domains.filter(d=>matchesDomain(d,q)&&(filter==="All domains"||d.group===filter));let shown=(!q&&filter==="All domains")?matches.slice(0,6):matches;document.querySelector("#homeCards").innerHTML=shown.length?`<div class="grid">${shown.map(pathCard).join("")}</div><div class="statsline">${shown.length} of ${matches.length} matching pathways shown</div>`:empty();document.querySelector("#announcement").textContent=matches.length+" matching pathways";}
- bindFilters("domainFilters",x=>{filter=x;refresh();});input.addEventListener("input",refresh);refresh();
+ bindFilters("domainFilters",x=>{filter=x;refresh();});input.addEventListener("input",refresh);refresh();setupHeroCarousel();
 }
 function matchesDomain(d,q){return !q||[d.name,d.group,d.intro,...d.skills,...d.roles,...d.steps.flat()].join(" ").toLowerCase().includes(q);}
 function bindFilters(id,onChange){let parent=document.getElementById(id); if(!parent)return;parent.addEventListener("click",e=>{const btn=e.target.closest("button[data-choice]");if(!btn)return;parent.querySelectorAll("button").forEach(b=>{let active=b===btn;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",active);});onChange(btn.dataset.choice);});}
@@ -128,6 +263,7 @@ function bindChecks(){
  }));
 }
 function route(){
+ cleanupHero();
  const hash=location.hash.slice(1)||"home", [page,id]=hash.split("/");
  document.querySelectorAll("[data-nav]").forEach(a=>{const active=a.dataset.nav===(page==="path"?"paths":page);a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");
@@ -137,3 +273,4 @@ function route(){
 menu.addEventListener("click",()=>{const state=sidebar.classList.toggle("open");menu.setAttribute("aria-expanded",String(state));});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}});
 window.addEventListener("hashchange",route);route();
+

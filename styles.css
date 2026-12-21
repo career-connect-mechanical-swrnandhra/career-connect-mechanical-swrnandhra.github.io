@@ -5,3 +5,26 @@
 /* Internship & innovation hubs — shared visual language */
 .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.feature-tile{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:var(--radius);background:#e3f0f1;border:1px solid #c5dddf;color:var(--ink);text-decoration:none}.feature-tile:hover{border-color:#79aaa9;text-decoration:none}.feature-tile h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.025em}.feature-tile p{font-size:15px;margin:0;color:#375766}.feature-tile strong{color:var(--accent);font-size:14px;margin-top:auto}.funding-tile{background:#fff2dc;border-color:#ebd5ac}.funding-tile strong{color:#855300}.hub-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;color:#0b6870}.funding-tile .hub-kicker{color:#855300}.hub-intro{background:var(--navy);border-radius:var(--radius);padding:27px 30px;color:white;display:grid;gap:24px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center}.hub-intro .hub-kicker{color:#abdfda}.hub-intro h2{font-size:clamp(25px,3vw,35px);line-height:1.15;letter-spacing:-.035em;margin:8px 0 11px}.hub-intro p{margin:0;color:#d4e5f1}.hub-facts{border-left:2px solid var(--accent-2);padding:12px 0 12px 18px;display:flex;flex-direction:column;gap:8px}.hub-facts span{color:#d4e5f1;font-size:15px}.funding-intro{background:#16434b}.opportunity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.opportunity-card,.funding-card{padding:23px;gap:12px}.opportunity-card .path-top,.funding-card .path-top{justify-content:flex-start}.provider{font-size:13px;color:#63778b;font-weight:650}.opportunity-field{border-top:1px solid var(--line);padding-top:10px}.opportunity-field strong{display:block;font-size:14px;margin-bottom:4px}.opportunity-card p,.funding-card p{font-size:15px}.fund-amount{padding:14px;background:#f0f6f6;border:1px solid #d6e5e4;border-radius:10px}.fund-amount strong{display:block;font-size:clamp(18px,2vw,24px);color:#075663;letter-spacing:-.02em;line-height:1.2;margin-bottom:7px}.fund-amount p{font-size:14px}.fund-status{padding:7px 10px;background:#fff3d9;border-radius:8px;font-size:13px;font-weight:700;color:#78520f;align-self:flex-start}.hub-link-list{display:flex;gap:8px;flex-wrap:wrap}.hub-select{display:block;width:100%;max-width:500px;margin:8px 0 18px;border:1px solid #cbd6df;padding:12px;border-radius:9px;background:#fff;color:#12243b}.plain-list{padding-left:21px;color:var(--muted);margin:10px 0}.plain-list li{margin-bottom:8px}.prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.prep-item{border:1px solid var(--line);border-radius:11px;padding:15px}.prep-item h3{margin:0 0 7px}.prep-item p{margin:0}.project-example{padding:15px;background:#edf4f4;border-radius:10px}.project-example p{margin:5px 0 12px}
 @media(max-width:800px){.hub-intro{grid-template-columns:1fr;padding:22px;gap:14px}.hub-facts{padding:12px 0 12px 12px}.opportunity-grid,.prep-grid,.feature-grid{grid-template-columns:1fr}.opportunity-card,.funding-card{padding:18px}.feature-tile{padding:20px}.feature-tile h3{font-size:20px}}
+
+/* Homepage domain carousel — independent of the career cards. */
+.hero{min-height:440px;}
+.hero-carousel{display:grid;grid-template-rows:minmax(220px,1fr) auto;min-width:0;background:#173149;overflow:hidden;}
+.hero-media{min-width:0;min-height:260px;position:relative;overflow:hidden;background:#28475a;}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.hero-toolbar{position:absolute;z-index:1;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;}
+.hero-count,.hero-controls{background:#10263de8;color:#fff;border:1px solid #ffffff45;box-shadow:0 2px 8px #0003;border-radius:9px;}
+.hero-count{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;padding:7px 10px;}
+.hero-controls{display:flex;gap:2px;padding:3px;pointer-events:auto;}
+.hero-controls button{border:0;background:transparent;color:#fff;border-radius:6px;min-width:34px;height:34px;padding:0 8px;font-size:14px;font-weight:700;line-height:1;}
+.hero-controls button:first-child,.hero-controls button:last-child{font-size:25px;font-weight:500;}
+.hero-controls button:hover{background:#ffffff24;}
+.hero-controls button:focus-visible,.hero-caption a:focus-visible{outline:2px solid #f3b35e;outline-offset:2px;}
+.hero-caption{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px 17px 15px;background:#173149;min-height:136px;border-top:1px solid #ffffff1c;}
+.hero-caption #heroDomain{margin:0;font-size:16px;line-height:1.25;color:#fff;font-weight:750;letter-spacing:-.01em;}
+.hero-caption #heroDescription{color:#d3e1ed;font-size:13px;line-height:1.4;}
+.hero-domain-link{font-size:12.5px;font-weight:750;color:#f3b35e;align-self:flex-start;}
+.hero-domain-link span{margin-left:3px;}
+@media(max-width:1100px){.hero{min-height:420px;}}
+@media(max-width:800px){.hero{min-height:initial;}.hero-carousel{grid-template-rows:auto auto;}.hero-media{aspect-ratio:5/4;min-height:0;}.hero-caption{min-height:118px;}}
+@media(max-width:480px){.hero-caption{padding:14px 15px;min-height:135px;}.hero-toolbar{inset:9px 9px auto;}.hero-controls button{min-width:38px;height:38px;}}
+
