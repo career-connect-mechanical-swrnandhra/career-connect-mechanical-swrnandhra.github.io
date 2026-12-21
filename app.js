@@ -102,7 +102,8 @@ const heroVisuals={
 const heroSlides=[
  {id:"intro",mode:"intro",title:"Career Connect 2027",caption:"",alt:"Career Connect 2027 — Mechanical Engineering, 2007–11 Batch Initiative",src:"assets/career-connect-intro.webp",href:"#about",linkLabel:"About this initiative"},
  {id:"welcome",mode:"message",title:"Engineer your future.",caption:"Explore various Mechanical Engineering career paths, build industry-relevant skills, and turn classroom learning into a rewarding career with confidence.",alt:"",src:null,href:"#paths",linkLabel:"Explore career paths"},
- ...domains.map(d=>({id:d.id,mode:"domain",title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp",href:"#path/"+d.id,linkLabel:"Explore this pathway"}))
+ ...domains.map(d=>({id:d.id,mode:"domain",title:d.name,caption:heroVisuals[d.id]?.caption||d.intro,alt:heroVisuals[d.id]?.alt||d.name,src:"assets/domains/"+d.id+".webp",href:"#path/"+d.id,linkLabel:"Explore this pathway"})),
+ {id:"entrepreneurship",mode:"domain",title:"Entrepreneurship & Startup Ideas",caption:"Solve real-world problems through smart farming, automation and rapid prototyping — turn your ideas into ventures.",alt:"Prototype agricultural rover, automated inspection device and 3D printing equipment in a mechanical engineering startup workshop",src:"assets/domains/entrepreneurship.webp",href:"#funding",linkLabel:"Explore startup ideas & funding"}
 ];
 let cleanupHero=()=>{};
 function heroCarouselHTML(){
