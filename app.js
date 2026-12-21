@@ -125,7 +125,7 @@ function setupHeroCarousel(){
  const modulo=n=>(n+heroSlides.length)%heroSlides.length;
  const stopTimer=()=>{if(timer!==null){clearTimeout(timer);timer=null;}};
  const renderPlay=()=>{play.textContent=playing?"Pause":"Play";play.title=playing?"Pause slideshow":"Play slideshow";play.setAttribute("aria-label",play.title);caption.setAttribute("aria-live",playing?"off":"polite");};
- const schedule=()=>{stopTimer();if(alive&&playing&&!hovered&&!focused&&!document.hidden)timer=setTimeout(()=>show(requested+1),7000);};
+ const schedule=()=>{stopTimer();if(alive&&playing&&!hovered&&!focused&&!document.hidden)timer=setTimeout(()=>show(requested+1),4000);};
  function preload(n){
    const slide=heroSlides[modulo(n)];
    if(!images.has(slide.src)){
