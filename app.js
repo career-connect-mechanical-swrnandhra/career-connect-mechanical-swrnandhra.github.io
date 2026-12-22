@@ -127,6 +127,7 @@ function setupHeroCarousel(){
  cleanupHero();
  const root=document.querySelector(".hero-carousel");
  if(!root||heroSlides.length<2)return;
+ document.body.classList.add("intro-brand-visible");
  const image=root.querySelector("#heroPhoto"), media=root.querySelector("#heroMedia"), title=root.querySelector("#heroDomain"), description=root.querySelector("#heroDescription"), link=root.querySelector("#heroDomainLink"), linkText=root.querySelector("#heroLinkText"), count=root.querySelector("#heroCount"), play=root.querySelector("#heroPlay"), caption=root.querySelector("#heroCaption");
  const prev=root.querySelector("#heroPrev"), next=root.querySelector("#heroNext");
  let index=0, requested=0, playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches, hovered=false, focused=false, alive=true, timer=null, version=0;
@@ -157,6 +158,7 @@ function setupHeroCarousel(){
    if(loaded){
      index=destination;
      root.dataset.slideMode=slide.mode;
+     document.body.classList.toggle("intro-brand-visible",index===0);
      if(slide.src){image.src=slide.src;image.alt=slide.alt;media.style.setProperty("--hero-backdrop",`url("${slide.src}")`);}
      image.classList.toggle("hero-intro",slide.mode==="intro");
      title.textContent=slide.title;
@@ -180,7 +182,7 @@ function setupHeroCarousel(){
  root.addEventListener("focusout",e=>{if(!root.contains(e.relatedTarget)){focused=false;schedule();}});
  const onVisibility=()=>schedule();
  document.addEventListener("visibilitychange",onVisibility);
- cleanupHero=()=>{alive=false;version++;stopTimer();document.removeEventListener("visibilitychange",onVisibility);cleanupHero=()=>{};};
+ cleanupHero=()=>{alive=false;version++;document.body.classList.remove("intro-brand-visible");stopTimer();document.removeEventListener("visibilitychange",onVisibility);cleanupHero=()=>{};};
  renderPlay();
  show(0);
 }

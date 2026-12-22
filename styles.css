@@ -105,3 +105,7 @@
 .topbar .menu-toggle:hover,.topbar .menu-toggle[aria-expanded="true"]{background:#e9f1f3;}
 @media(min-width:801px) and (max-width:1100px){.topbar{gap:12px;}.topbar .header-nav{gap:12px;}.topbar .header-nav a{font-size:12px;}.topbar .brand-logo{height:57px;}}
 @media(max-width:800px){.topbar{height:68px;grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr);gap:8px;}.topbar .brand{width:auto;}.topbar .brand-logo{height:auto;width:min(176px,calc(100vw - 136px));max-height:56px;}.topbar .menu-toggle{display:grid;place-items:center;}}
+
+/* Show Mech Legacy in the header only during the opening slide. Preserve header layout. */
+.topbar .brand{visibility:hidden;}
+body.intro-brand-visible .topbar .brand{visibility:visible;}
