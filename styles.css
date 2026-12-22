@@ -88,3 +88,7 @@
 .hero-welcome-content .btn-amber{background:#ffc26e;color:#10263c;box-shadow:0 5px 20px #f3b35e26;}
 .hero-welcome-content .btn-outline{border-color:#abcbd5a0;}
 @media(max-width:800px){.hero-welcome-content{gap:16px;}.hero-welcome-content p{font-size:17px;line-height:1.5;}}
+
+/* Approved Mech Legacy wordmark, responsive website header. */
+.brand-logo{display:block;width:auto;height:64px;max-width:100%;object-fit:contain;object-position:left center;flex-shrink:1;}
+@media(max-width:800px){.brand-logo{height:56px;}}
